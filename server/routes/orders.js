@@ -3,7 +3,7 @@ import { getDb } from '../db/database.js';
 import { generateToken, validateToken, markTokenUsed, isWithinModificationWindow } from '../services/tokenService.js';
 import { checkStockAvailability } from '../services/stockService.js';
 import { sendClientConfirmation, sendAdminValidation, sendClientThankYou, sendPaymentLink } from '../services/emailService.js';
-import { createCheckoutSession } from '../services/stripeService.js';
+import { createCheckoutSession } from '../services/sumupService.js';
 import { validateBody, createOrderSchema } from '../middleware/validation.js';
 import { differenceInCalendarDays } from 'date-fns';
 
@@ -235,19 +235,19 @@ router.put('/:id/approve', async (req, res) => {
       });
     }
 
-    // Générer la session Stripe Checkout avec le total calculé
+    // Générer le checkout SumUp avec le total calculé
     const rentalDays = getRentalDays(order.start_date, order.end_date);
     const session = await createCheckoutSession(order, items, rentalDays);
 
-    // Transaction : mettre à jour la commande (plus de réservation de stock !)
+    // Transaction : mettre à jour la commande
     const approve = db.transaction(() => {
       const now = new Date().toISOString().replace('T', ' ').split('.')[0];
       const deadline = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().replace('T', ' ').split('.')[0];
 
       db.prepare(`
-        UPDATE orders SET status = 'AWAITING_PAYMENT', stripe_session_id = ?, payment_deadline = ?, updated_at = datetime('now')
+        UPDATE orders SET status = 'AWAITING_PAYMENT', sumup_checkout_id = ?, payment_deadline = ?, updated_at = datetime('now')
         WHERE id = ?
-      `).run(session.sessionId, deadline, order.id);
+      `).run(session.checkoutId, deadline, order.id);
 
       markTokenUsed(db, order.id);
 

@@ -541,7 +541,7 @@ export default function ValidateOrder() {
                       onClick={() => setConfirmAction({
                         fn: approveOrder,
                         name: 'approve',
-                        message: '✅ Voulez-vous approuver cette commande ? Un lien de paiement Stripe de 24h sera envoyé au client et le stock sera temporairement réservé.',
+                        message: '✅ Voulez-vous approuver cette commande ? Un lien de paiement SumUp de 24h sera envoyé au client et le stock sera temporairement réservé.',
                         buttonClass: 'bg-emerald-500 hover:bg-emerald-600',
                       })}
                       disabled={actionLoading}

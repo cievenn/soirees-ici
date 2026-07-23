@@ -9,7 +9,7 @@ import { initCronJobs } from './services/cronService.js';
 import ordersRouter from './routes/orders.js';
 import equipmentRouter from './routes/equipment.js';
 
-import stripeRouter from './routes/stripe.js';
+import sumupRouter from './routes/sumup.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -22,8 +22,8 @@ app.use(cors({
   credentials: true,
 }));
 
-// Stripe webhook nécessite le raw body, il doit être défini avant express.json
-app.use('/api/stripe', stripeRouter);
+// SumUp webhook (JSON standard, pas de raw body requis)
+app.use('/api/sumup', sumupRouter);
 
 app.use(express.json({ limit: '1mb' }));
 

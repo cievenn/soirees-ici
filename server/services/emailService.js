@@ -106,7 +106,7 @@ export async function sendClientThankYou(order) {
 }
 
 /**
- * Envoie l'email contenant le lien de paiement Stripe.
+ * Envoie l'email contenant le lien de paiement SumUp.
  */
 export async function sendPaymentLink(order, items, paymentUrl, deadlineStr) {
   const { subject, html } = paymentLinkTemplate(order, items, paymentUrl, deadlineStr);
@@ -114,7 +114,7 @@ export async function sendPaymentLink(order, items, paymentUrl, deadlineStr) {
 }
 
 /**
- * Envoie l'email de confirmation au client suite au paiement Stripe, incluant la facture.
+ * Envoie l'email de confirmation au client suite au paiement SumUp.
  */
 export async function sendClientPaymentConfirmation(order, items, invoicePdfUrl) {
   const { subject, html } = clientPaymentConfirmationTemplate(order, items, invoicePdfUrl);

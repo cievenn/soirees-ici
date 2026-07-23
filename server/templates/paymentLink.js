@@ -1,8 +1,8 @@
 /**
- * Template : Lien de paiement Stripe envoyé au client.
+ * Template : Lien de paiement SumUp envoyé au client.
  * @param {object} order - Détails de la commande
  * @param {Array} items - Liste des articles
- * @param {string} paymentUrl - URL de la session Stripe Checkout
+ * @param {string} paymentUrl - URL du checkout SumUp hébergé
  * @param {string} deadline - Date/heure d'expiration (24h)
  * @returns {object} {subject, html}
  */
@@ -81,13 +81,12 @@ export function paymentLinkTemplate(order, items, paymentUrl, deadline) {
         </div>
         
         <p style="text-align: center; font-size: 13px; color: #888888; margin-bottom: 30px;">
-          Paiement sécurisé traité par <strong>Stripe</strong>. Cartes bancaires acceptées.
+          Paiement sécurisé traité par <strong>SumUp</strong>. Cartes bancaires acceptées.
         </p>
 
       </div>
       
       <div style="background-color: #111111; padding: 30px; text-align: center;">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=100&h=30&q=80" alt="Stripe Secure" style="opacity: 0.5; filter: grayscale(100%); margin-bottom: 15px; border-radius: 4px;" />
         <p style="margin: 0; font-size: 12px; color: #666666; text-transform: uppercase; letter-spacing: 1px;">
           Réservation automatique — <strong style="color: #ffffff;">Soirées Ici</strong>
         </p>
