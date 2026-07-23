@@ -16,8 +16,8 @@ export const DATA = {
       targetDateForCountdown: new Date(new Date().getFullYear(), 11, 31, 23, 59, 59).getTime(),
 
       // Billetterie
-      ticketUrl: "https://widget.weezevent.com/ticket/E2129673/?code=45420&locale=fr-FR&width_auto=1&color_primary=0032FA",
-      weezeventId: "2129673",
+      ticketUrl: "https://www.billetweb.fr/shop.php?event=new-year-all-in-2026",
+      billetwebEvent: "new-year-all-in-2026",
       ticketCTA: "Réserver ma place",
       ticketPrices: [
         { label: "Prévente", price: "30€" },
@@ -71,8 +71,8 @@ export const DATA = {
       tag: "Événement de l'été",
 
       // Billetterie (événements spéciaux dans la semaine)
-      ticketUrl: "https://widget.weezevent.com/ticket/E2129673/?code=45420&locale=fr-FR&width_auto=1&color_primary=0032FA",
-      weezeventId: "2129673",
+      ticketUrl: "https://www.billetweb.fr/shop.php?event=new-year-all-in-2026",
+      billetwebEvent: "new-year-all-in-2026",
       ticketCTA: "Voir les billets",
       ticketPrices: [
         { label: "Entrée foire", price: "Libre" },

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowLeft, MapPin, Calendar, Clock, Ticket, ChevronDown, Music, Users, Info, ExternalLink } from 'lucide-react';
 import { DATA } from '../data';
@@ -55,16 +55,7 @@ function ProgramTimeline({ program }) {
 
 // ─── Widget Billetterie (colonne droite sticky) ─────────────────────────────
 function TicketWidget({ event }) {
-  useEffect(() => {
-    // Inject Weezevent script
-    if (!document.querySelector('script[src="https://widget.weezevent.com/weez.js"]')) {
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = 'https://widget.weezevent.com/weez.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  }, []);
+  // Aucun script externe nécessaire pour Billetweb (iframe natif)
 
   return (
     <div className="bg-white rounded-[2rem] border border-black/8 shadow-2xl overflow-hidden">
@@ -110,25 +101,19 @@ function TicketWidget({ event }) {
           </div>
         )}
 
-        {/* Widget Weezevent intégré */}
-        {event.weezeventId ? (
-          <div className="bg-[#f7f6f2] rounded-2xl border border-black/5 overflow-hidden w-full min-h-[100px]">
-            <a
-              title="Logiciel billetterie en ligne"
-              href={event.ticketUrl}
-              className="weezevent-widget-integration"
-              data-src={event.ticketUrl}
-              data-id={event.weezeventId}
-              data-resize="1"
-              data-width_auto="1"
-              data-noscroll="0"
-              data-use-container="yes"
-              data-type="neo"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Billetterie Weezevent
-            </a>
+        {/* Widget Billetweb intégré */}
+        {event.billetwebEvent ? (
+          <div className="rounded-2xl border border-black/5 overflow-hidden w-full" style={{minHeight: '420px'}}>
+            <iframe
+              src={`https://www.billetweb.fr/shop.php?event=${event.billetwebEvent}&popup=1`}
+              width="100%"
+              height="420"
+              frameBorder="0"
+              scrolling="auto"
+              allowTransparency="true"
+              title="Billetterie Billetweb"
+              style={{display: 'block'}}
+            />
           </div>
         ) : (
           <div className="bg-[#f7f6f2] rounded-2xl p-4 border border-black/5 min-h-[80px] flex items-center justify-center">
@@ -140,7 +125,7 @@ function TicketWidget({ event }) {
         )}
 
         {/* Bouton CTA principal */}
-        {event.ticketUrl && !event.weezeventId && (
+        {event.ticketUrl && !event.billetwebEvent && (
           <a
             href={event.ticketUrl}
             target="_blank"
@@ -155,7 +140,7 @@ function TicketWidget({ event }) {
 
         {/* Note légale */}
         <p className="text-[10px] text-center text-gray-400 leading-relaxed">
-          Places limitées · Paiement sécurisé via Weezevent
+          Places limitées · Paiement sécurisé via Billetweb
         </p>
       </div>
     </div>
@@ -330,7 +315,7 @@ export default function EventPage({ navigateTo }) {
               {event.ticketPrices?.[0]?.price || 'Voir tarifs'}
             </div>
           </div>
-          {event.ticketUrl || event.weezeventId ? (
+          {event.ticketUrl || event.billetwebEvent ? (
             <button
               onClick={() => {
                 const el = document.getElementById('billetterie-section');
