@@ -1,10 +1,10 @@
 /**
- * Template : Confirmation finale (Client) suite au paiement.
+ * Template : Confirmation finale (Client) suite au paiement SumUp.
  * @param {object} order - Détails de la commande
- * @param {Array} items - Liste des articles
+ * @param {Array}  items - Liste des articles
  * @returns {object} {subject, html}
  */
-export function clientPaymentConfirmationTemplate(order, items, invoicePdfUrl) {
+export function clientPaymentConfirmationTemplate(order, items) {
   const itemsRows = items.map(item => `
     <tr>
       <td style="padding-bottom: 8px;"><strong>${item.equipment_name}</strong></td>
@@ -13,12 +13,6 @@ export function clientPaymentConfirmationTemplate(order, items, invoicePdfUrl) {
   `).join('');
 
   const totalPaid = ((order.total_rental_cents + order.total_deposit_cents) / 100).toFixed(2);
-
-  const invoiceButtonHtml = invoicePdfUrl ? `
-        <div style="text-align: center; margin: 30px 0;">
-          <a href="${invoicePdfUrl}" style="display: inline-block; padding: 16px 32px; background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #ffffff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 50px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">📄 Télécharger votre facture</a>
-        </div>
-  ` : '';
 
   return {
     subject: `✅ Paiement confirmé & Réservation validée — Soirées Ici (#${order.id})`,
@@ -40,10 +34,9 @@ export function clientPaymentConfirmationTemplate(order, items, invoicePdfUrl) {
         
         <p style="font-size: 17px; line-height: 1.6; color: #111111; margin-top: 0; margin-bottom: 30px; text-align: center;">
           Félicitations <strong style="color: #10B981; font-size: 18px;">${order.client_name}</strong>,<br>
-          Nous avons bien reçu votre paiement de <strong>${totalPaid}€</strong>. Votre réservation pour le <strong>${order.start_date}</strong> est maintenant 100% garantie ! 🎉
+          Nous avons bien reçu votre paiement de <strong>${totalPaid}€</strong> via SumUp.<br>
+          Votre réservation pour le <strong>${order.start_date}</strong> est maintenant 100% garantie ! 🎉
         </p>
-
-        ${invoiceButtonHtml}
 
         <!-- Section Event -->
         <div style="margin-bottom: 25px;">
@@ -70,6 +63,27 @@ export function clientPaymentConfirmationTemplate(order, items, invoicePdfUrl) {
             </table>
           </div>
         </div>
+
+        <!-- Récapitulatif financier -->
+        <div style="margin-bottom: 25px;">
+          <div style="background-color: #F0FDF4; border: 1px solid #D1FAE5; border-radius: 16px; padding: 20px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 15px; color: #333333;">
+              <tr>
+                <td style="padding-bottom: 6px; color: #888888;">Location</td>
+                <td style="padding-bottom: 6px; text-align: right; font-weight: bold;">${(order.total_rental_cents / 100).toFixed(2)} €</td>
+              </tr>
+              ${order.total_deposit_cents > 0 ? `
+              <tr>
+                <td style="padding-bottom: 6px; color: #888888;">Caution (remboursable)</td>
+                <td style="padding-bottom: 6px; text-align: right; font-weight: bold;">${(order.total_deposit_cents / 100).toFixed(2)} €</td>
+              </tr>` : ''}
+              <tr>
+                <td style="padding-top: 10px; border-top: 1px solid #D1FAE5; font-weight: bold; color: #059669;">Total payé</td>
+                <td style="padding-top: 10px; border-top: 1px solid #D1FAE5; text-align: right; font-size: 18px; font-weight: bold; color: #059669;">${totalPaid} €</td>
+              </tr>
+            </table>
+          </div>
+        </div>
                 
         <p style="font-size: 15px; color: #555555; line-height: 1.6; text-align: center; margin-top: 30px;">
           Nous vous contacterons très prochainement pour régler les détails logistiques (heure de retrait/livraison).<br>
@@ -80,7 +94,7 @@ export function clientPaymentConfirmationTemplate(order, items, invoicePdfUrl) {
       
       <div style="background-color: #111111; padding: 25px; text-align: center;">
         <p style="margin: 0; font-size: 12px; color: #888888; text-transform: uppercase; letter-spacing: 1px;">
-          L'équipe <strong style="color: #ffffff;">Soirées Ici</strong>
+          Paiement sécurisé par <strong style="color: #ffffff;">SumUp</strong> — L'équipe <strong style="color: #ffffff;">Soirées Ici</strong>
         </p>
       </div>
       

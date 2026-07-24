@@ -115,30 +115,11 @@ export async function sendPaymentLink(order, items, paymentUrl, deadlineStr) {
 
 /**
  * Envoie l'email de confirmation au client suite au paiement SumUp.
+ * Note : SumUp ne fournit pas de facture PDF — l'email est envoyé sans pièce jointe.
  */
-export async function sendClientPaymentConfirmation(order, items, invoicePdfUrl) {
-  const { subject, html } = clientPaymentConfirmationTemplate(order, items, invoicePdfUrl);
-  
-  let attachments = [];
-  if (invoicePdfUrl) {
-    try {
-      const response = await fetch(invoicePdfUrl);
-      if (response.ok) {
-        const arrayBuffer = await response.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-        attachments.push({
-          filename: `Facture_Soirees_Ici_${order.id}.pdf`,
-          content: buffer
-        });
-      } else {
-        console.warn(`⚠️ Impossible de télécharger le PDF de la facture (Status: ${response.status})`);
-      }
-    } catch (err) {
-      console.error('❌ Erreur lors du téléchargement du PDF de la facture :', err.message);
-    }
-  }
-
-  return sendEmail(order.client_email, subject, html, attachments);
+export async function sendClientPaymentConfirmation(order, items) {
+  const { subject, html } = clientPaymentConfirmationTemplate(order, items);
+  return sendEmail(order.client_email, subject, html);
 }
 
 /**

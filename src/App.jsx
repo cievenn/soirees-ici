@@ -8,6 +8,7 @@ import Photos from './pages/Photos';
 import EventPage from './pages/EventPage';
 import Location from './pages/Location';
 import ValidateOrder from './pages/ValidateOrder';
+import Merci from './pages/Merci';
 
 // Mapping entre les IDs de page et les chemins de route
 const PAGE_TO_PATH = {
@@ -57,7 +58,7 @@ export default function App() {
   ];
 
   // La page admin n'affiche pas la navbar/footer standard
-  const isAdminPage = location.pathname === '/valider-commande';
+  const isAdminPage = location.pathname === '/valider-commande' || location.pathname === '/merci';
 
   if (isAdminPage) {
     return (
@@ -68,6 +69,7 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/valider-commande" element={<ValidateOrder />} />
+            <Route path="/merci" element={<Merci />} />
           </Routes>
         </main>
       </div>

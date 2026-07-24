@@ -94,3 +94,15 @@ export async function markOverdue(orderId, token) {
 export async function getAuditLog(orderId, token) {
   return request(`/orders/${orderId}/audit?token=${token}`);
 }
+
+// ─── Paiement SumUp ─────────────────────────────────────────
+
+/**
+ * Confirme le paiement SumUp côté serveur après redirection vers /merci.
+ * Le serveur récupère le checkoutId depuis la BDD et vérifie avec l'API SumUp.
+ * @param {string|number} orderId
+ */
+export async function confirmPayment(orderId) {
+  return request(`/sumup/confirm/${orderId}`);
+}
+

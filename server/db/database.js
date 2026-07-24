@@ -45,6 +45,7 @@ function runMigrations() {
     // Orders: totaux calculés
     { table: 'orders', column: 'total_rental_cents', sql: 'ALTER TABLE orders ADD COLUMN total_rental_cents INTEGER DEFAULT 0' },
     { table: 'orders', column: 'total_deposit_cents', sql: 'ALTER TABLE orders ADD COLUMN total_deposit_cents INTEGER DEFAULT 0' },
+    // Orders: identifiant checkout SumUp
     { table: 'orders', column: 'sumup_checkout_id', sql: 'ALTER TABLE orders ADD COLUMN sumup_checkout_id TEXT' },
     // Orders: Particulier / Entreprise
     { table: 'orders', column: 'client_type', sql: "ALTER TABLE orders ADD COLUMN client_type TEXT NOT NULL DEFAULT 'PARTICULIER'" },
