@@ -41,8 +41,16 @@ export async function createCheckoutSession(order, items, rentalDays) {
     checkout_reference: `ORDER-${order.id}`,
     ...merchantIdentifier,
     description: description || `Commande #${order.id} – Soirées Ici`,
+    // ⚠️ IMPORTANT : c'est CE paramètre (racine, pas dans hosted_checkout) qui indique
+    // à SumUp où envoyer la notification serveur-à-serveur (webhook) dès que le statut
+    // du checkout change. Sans lui, SumUp n'a aucune adresse à appeler et le webhook
+    // /api/sumup/webhook ne reçoit jamais rien, même si le paiement est bien effectué.
+    // Doc : https://developer.sumup.com/online-payments/webhooks
+    return_url: `${process.env.BACKEND_URL}/api/sumup/webhook`,
     hosted_checkout: {
       enabled: true,
+      // Celui-ci ne fait QUE rediriger le navigateur du client après paiement,
+      // pour l'affichage. Il ne déclenche aucune confirmation côté serveur.
       redirect_url: `${process.env.FRONTEND_URL}/merci?order_id=${order.id}`,
     },
   });

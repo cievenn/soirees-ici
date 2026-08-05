@@ -1,11 +1,17 @@
 import cron from 'node-cron';
 import { getDb } from '../db/database.js';
 import { sendAdminReturnAlert } from './emailService.js';
+import { confirmSumUpPayment } from './paymentConfirmationService.js';
 
 /**
- * Initialise le cron job de vérification des retours.
- * S'exécute toutes les heures pour vérifier les commandes ACTIVE
- * dont la date de retour est dépassée de plus de 24h.
+ * Initialise les cron jobs.
+ * - Toutes les heures : retours en retard + paiements expirés (24h dépassées).
+ * - Toutes les 2 minutes : filet de sécurité pour les paiements SumUp en attente.
+ *   Le webhook SumUp (voir routes/sumup.js) est le canal principal et quasi
+ *   instantané, mais ce cron garantit qu'une commande ne reste jamais bloquée
+ *   en "Paiement attendu" si un webhook a été manqué (redémarrage serveur,
+ *   coupure réseau ponctuelle, etc.) — sans dépendre du client atterrissant
+ *   sur /merci.
  */
 export function initCronJobs() {
   // Toutes les heures à la minute 0
@@ -15,7 +21,44 @@ export function initCronJobs() {
     await checkExpiredPayments();
   });
 
-  console.log('⏰ Cron jobs initialisés (vérification retours et paiements: toutes les heures)');
+  // Toutes les 2 minutes : filet de sécurité paiements SumUp
+  cron.schedule('*/2 * * * *', async () => {
+    await checkPendingSumUpPayments();
+  });
+
+  console.log('⏰ Cron jobs initialisés (retours/paiements expirés: toutes les heures, filet de sécurité paiements SumUp: toutes les 2 min)');
+}
+
+/**
+ * Filet de sécurité : reconfirme auprès de l'API SumUp toute commande
+ * restée en AWAITING_PAYMENT avec un checkout associé. Idempotent —
+ * ne fait rien si le paiement n'est pas encore PAID, et ignore les
+ * commandes déjà passées à APPROVED entre-temps (par le webhook).
+ */
+async function checkPendingSumUpPayments() {
+  try {
+    const db = getDb();
+
+    const pendingOrders = db.prepare(`
+      SELECT id, sumup_checkout_id
+      FROM orders
+      WHERE status = 'AWAITING_PAYMENT' AND sumup_checkout_id IS NOT NULL
+    `).all();
+
+    if (pendingOrders.length === 0) return;
+
+    console.log(`⏰ Cron: vérification de secours de ${pendingOrders.length} paiement(s) SumUp en attente...`);
+
+    for (const order of pendingOrders) {
+      try {
+        await confirmSumUpPayment(order.sumup_checkout_id, 'Cron de secours');
+      } catch (err) {
+        console.error(`❌ Erreur vérification paiement SumUp #${order.id}:`, err.message);
+      }
+    }
+  } catch (error) {
+    console.error('❌ Erreur cron checkPendingSumUpPayments:', error.message);
+  }
 }
 
 /**
