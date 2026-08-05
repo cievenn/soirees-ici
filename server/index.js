@@ -22,10 +22,11 @@ app.use(cors({
   credentials: true,
 }));
 
-// SumUp webhook (JSON standard, pas de raw body requis)
-app.use('/api/sumup', sumupRouter);
-
+// On parse le JSON en premier pour que req.body soit disponible partout
 app.use(express.json({ limit: '1mb' }));
+
+// Ensuite, SumUp (et les autres routes) peuvent lire le webhook correctement
+app.use('/api/sumup', sumupRouter);
 
 // ─── Rate Limiting ────────────────────────────────────────
 // Global : 100 requêtes par IP toutes les 15 minutes
