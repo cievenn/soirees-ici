@@ -64,7 +64,7 @@ export default function App() {
     return (
       <div 
         className="font-sans text-gray-900 selection:bg-[#ff007f] selection:text-white overflow-x-hidden min-h-screen bg-cover bg-center bg-fixed flex flex-col justify-between"
-        style={{ backgroundImage: 'url("/background2.png")' }}
+        style={{ backgroundImage: 'url("/background2.webp")' }}
       >
         <main className="flex-1">
           <Routes>
@@ -79,7 +79,7 @@ export default function App() {
   return (
     <div 
       className="font-sans text-gray-900 selection:bg-[#ff007f] selection:text-white overflow-x-hidden min-h-screen bg-cover bg-center bg-fixed flex flex-col justify-between"
-      style={{ backgroundImage: 'url("/background1.png")' }}
+      style={{ backgroundImage: 'url("/background1.webp")' }}
     >
       <Navbar 
         currentPage={currentPage}

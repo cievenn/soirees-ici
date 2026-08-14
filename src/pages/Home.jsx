@@ -80,7 +80,7 @@ export default function Home({ navigateTo }) {
           <div className="lg:col-span-5 relative animate-fade-in-up hidden lg:block mt-12 lg:mt-0" style={{ animationDelay: '0.4s' }}>
             <div className="relative aspect-[3/4] rounded-t-[15rem] rounded-b-[3rem] overflow-hidden shadow-2xl group border-4 border-white">
               <img 
-                src="/fonts/event-image/achanger.png" 
+                src="/fonts/event-image/achanger.webp" 
                 alt="Ambiance Soirée" 
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
@@ -159,7 +159,7 @@ export default function Home({ navigateTo }) {
 
           {/* Card 2 : Photos */}
           <div className={`col-span-1 bg-[#111] rounded-[2rem] md:rounded-[3rem] p-3 md:p-4 relative overflow-hidden group cursor-pointer ${THEME.softShadow} min-h-[300px] md:min-h-[450px]`} onClick={() => navigateTo('photos')}>
-            <img src="/fonts/event-image/galeries.png" alt="Photos" className="w-full h-full object-cover rounded-[1.5rem] md:rounded-[2.5rem] transition-transform duration-1000 group-hover:scale-105 opacity-80" />
+            <img src="/fonts/event-image/galeries.webp" alt="Photos" className="w-full h-full object-cover rounded-[1.5rem] md:rounded-[2.5rem] transition-transform duration-1000 group-hover:scale-105 opacity-80" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent rounded-[2rem] md:rounded-[3rem]"></div>
             <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-white text-center items-center">
               <div className="w-12 h-12 md:w-16 md:h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-4 md:mb-6 border border-white/30 group-hover:bg-[#ff007f] transition-colors duration-500">
@@ -190,8 +190,8 @@ export default function Home({ navigateTo }) {
             
             <div className="flex-1 w-full relative z-10">
               <div className="grid grid-cols-2 gap-3 md:gap-4">
-                <img src={DATA.upcomingEvents[1]?.image1 || "/fonts/event-image/achanger.png"} alt="Foire 1" className="w-full h-40 sm:h-48 md:h-64 lg:h-72 object-cover rounded-[1.5rem] md:rounded-[2rem] transform translate-y-6 md:translate-y-12 border border-white/10 shadow-2xl" />
-                <img src={DATA.upcomingEvents[1]?.image2 || "/fonts/event-image/achanger.png"} alt="Foire 2" className="w-full h-40 sm:h-48 md:h-64 lg:h-72 object-cover rounded-[1.5rem] md:rounded-[2rem] border border-white/10 shadow-2xl" />
+                <img src={DATA.upcomingEvents[1]?.image1 || "/fonts/event-image/achanger.webp"} alt="Foire 1" className="w-full h-40 sm:h-48 md:h-64 lg:h-72 object-cover rounded-[1.5rem] md:rounded-[2rem] transform translate-y-6 md:translate-y-12 border border-white/10 shadow-2xl" />
+                <img src={DATA.upcomingEvents[1]?.image2 || "/fonts/event-image/achanger.webp"} alt="Foire 2" className="w-full h-40 sm:h-48 md:h-64 lg:h-72 object-cover rounded-[1.5rem] md:rounded-[2rem] border border-white/10 shadow-2xl" />
               </div>
             </div>
           </div>
